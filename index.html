@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Moda Prime — Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <div class="logo">MP</div>
+      <div class="brand-name">Moda Prime</div>
+    </div>
+    <nav class="main-nav">
+      <a href="#home">Início</a>
+      <a href="#catalog">Produtos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="header-actions">
+      <input id="searchInput" class="search" placeholder="Buscar produto..." />
+      <button id="favBtn" class="icon">♡ <span id="favCount">0</span></button>
+      <button id="cartBtn" class="icon">🛒 <span id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="app">
+  <section id="home" class="hero" aria-label="Hero">
+    <div class="hero-bg" style="background-image: url('file:///mnt/data/d5da06f9-7b12-4f78-a818-1acadc3dff5c.png')"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="tag">NOVA COLEÇÃO 2025</div>
+      <h1>Estilo que Define <span class="accent">Sua Identidade</span></h1>
+      <p class="lead">Peças selecionadas com design contemporâneo — masculina, feminina e infantil.</p>
+      <div class="cta-row">
+        <button id="exploreBtn" class="btn primary">Explorar Coleção</button>
+        <button id="newsletterBtn" class="btn ghost">Newsletter</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" class="container catalog-section">
+    <div class="catalog-head">
+      <h2>Catálogo Premium</h2>
+      <div class="filters">
+        <select id="categoryFilter">
+          <option value="all">Todas as categorias</option>
+          <option value="masculino">Masculino</option>
+          <option value="feminino">Feminino</option>
+          <option value="infantil">Infantil</option>
+        </select>
+
+        <select id="sizeFilter">
+          <option value="all">Todos os tamanhos</option>
+          <option value="PP">PP</option>
+          <option value="P">P</option>
+          <option value="M">M</option>
+          <option value="G">G</option>
+          <option value="GG">GG</option>
+        </select>
+
+        <div class="price-filter">
+          <input id="minPrice" type="number" placeholder="R$ min" min="0" />
+          <input id="maxPrice" type="number" placeholder="R$ max" min="0" />
+        </div>
+
+        <button id="clearFilters" class="btn small">Limpar</button>
+      </div>
+    </div>
+
+    <div id="productGrid" class="grid"></div>
+
+    <div class="pagination" id="pagination"></div>
+  </section>
+
+  <section id="contato" class="container contact">
+    <h3>Contato</h3>
+    <p>contato@modaprime.com</p>
+  </section>
+</main>
+
+<!-- Modal Product Detail -->
+<div id="modal" class="modal" aria-hidden="true">
+  <div class="modal-card">
+    <button id="modalClose" class="modal-close">✕</button>
+    <div class="modal-body">
+      <div class="modal-gallery">
+        <div id="modalMain" class="modal-main"><img src="" alt=""></div>
+        <div id="modalThumbs" class="modal-thumbs"></div>
+      </div>
+      <div class="modal-info">
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc" class="muted"></p>
+        <div class="price" id="modalPrice"></div>
+        <div class="sizes" id="modalSizes"></div>
+        <div class="modal-actions">
+          <button id="modalAdd" class="btn primary">Adicionar ao carrinho</button>
+          <button id="modalFav" class="btn ghost">♡ Favoritar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
